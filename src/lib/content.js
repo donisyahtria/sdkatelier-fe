@@ -1,4 +1,4 @@
-import { defaultContent } from "../data/content";
+import { ApiError, baseUrl } from "./admin-api";
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 export function isSafeUrl(value) {
@@ -12,7 +12,7 @@ export function isSafeUrl(value) {
   }
 }
 
-function validContent(data) {
+export function validContent(data) {
   return (
     data &&
     isText(data.studio?.name) &&
@@ -37,12 +37,17 @@ function validContent(data) {
       (item) => isSafeUrl(item.src) && isText(item.alt),
     ) &&
     Array.isArray(data.projects) &&
-    data.projects.length > 0 &&
+    (!data.portfolio || [4, 6].includes(data.portfolio.featuredLimit)) &&
     new Set(data.projects.map((item) => item.id)).size ===
       data.projects.length &&
     data.projects.every(
       (item) =>
         isText(item.id) &&
+        (item.status === undefined ||
+          ["draft", "published"].includes(item.status)) &&
+        (item.featured === undefined || typeof item.featured === "boolean") &&
+        (item.order === undefined ||
+          (Number.isInteger(item.order) && item.order >= 0)) &&
         isText(item.name) &&
         ["Residential", "Commercial"].includes(item.category) &&
         isText(item.description) &&
@@ -69,13 +74,14 @@ function validContent(data) {
 }
 
 export async function getContent(signal) {
-  const endpoint = import.meta.env.VITE_CMS_CONTENT_URL;
-  if (!endpoint) return defaultContent;
+  const endpoint = import.meta.env.VITE_CMS_CONTENT_URL || `${baseUrl}/api/content`;
   const response = await fetch(endpoint, {
     signal,
+    credentials: "omit",
+    cache: "no-store",
     headers: { Accept: "application/json" },
   });
-  if (!response.ok) throw new Error(`CMS returned ${response.status}`);
+  if (!response.ok) throw new ApiError("Konten belum dapat dimuat.", response.status);
   const data = await response.json();
   if (!validContent(data))
     throw new Error("CMS content does not match the expected schema");

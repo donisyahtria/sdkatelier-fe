@@ -1,6 +1,6 @@
-# Transisi Djiwaruang
+# Transisi SDK Atelier
 
-Pola transisi diadaptasi dari [Markovskaia](https://markovskaia.ru/en/), berdasarkan pengamatan di browser serta atribut animasi publiknya. Implementasi React ditulis untuk struktur dan konten Djiwaruang; bukan salinan tema WordPress referensi.
+Pola transisi diadaptasi dari [Markovskaia](https://markovskaia.ru/en/), berdasarkan pengamatan di browser serta atribut animasi publiknya. Implementasi React ditulis untuk struktur dan konten SDK Atelier; bukan salinan tema WordPress referensi.
 
 | Area                   | Perilaku                                                                                                                                                                                             |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10,7 +10,7 @@ Pola transisi diadaptasi dari [Markovskaia](https://markovskaia.ru/en/), berdasa
 | Projects               | Judul muncul per baris. Foto mengikuti parallax sangat halus; hover memperbesar foto. Baris proyek tidak diberi fade besar karena pada referensi fotonya menggunakan parallax tanpa entrance reveal. |
 | Services               | Judul muncul per baris. Daftar layanan tetap stabil dan accordion tetap dapat dipakai.                                                                                                               |
 | Journal                | Foto zoom-out dan parallax; teks berulang bergerak ke kanan dalam siklus 30 detik, dengan tambahan offset horizontal mengikuti scroll.                                                               |
-| Other pages dan footer | Tautan Projects serta teks kontak naik melalui mask.                                                                                                                                                 |
+| Tautan arsip dan footer | Tautan Projects setelah proyek unggulan (sebelum Services) serta teks kontak naik melalui mask.                                                                                                                                                 |
 
 ## Pengaturan
 
@@ -28,4 +28,4 @@ Pengukuran parallax hanya dilakukan pada elemen di sekitar viewport. Pembacaan p
 
 Build produksi, pembuka dari keadaan tersembunyi, pemicu judul saat scroll, parallax, filter proyek, modal dan penguncian scroll latar belakang, seluruh section sampai footer, navigasi mobile, dan preferensi mengurangi gerakan diperiksa di Edge headless. Layout diperiksa pada lebar 320, 390, 768, dan 1440 px.
 
-Durasi dan posisi reveal diadaptasi untuk panjang teks serta ukuran section Djiwaruang; kesamaan frame-per-frame dengan referensi tidak diklaim.
+Durasi dan posisi reveal diadaptasi untuk panjang teks serta ukuran section SDK Atelier; kesamaan frame-per-frame dengan referensi tidak diklaim.

@@ -1,0 +1,87 @@
+.floating-navigation {
+  position: fixed;
+  z-index: 30;
+  left: max(30px, env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
+}
+.floating-navigation.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+.floating-navigation-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 46px;
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.floating-navigation-symbol {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+.floating-navigation-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(250px, calc(100vw - 32px));
+  max-height: calc(100dvh - 110px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  animation: floating-navigation-enter 220ms ease both;
+}
+.floating-navigation-caption {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.floating-navigation-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.floating-navigation-number {
+  font-size: 8px;
+  color: var(--muted);
+}
+.floating-navigation-panel a:hover,
+.floating-navigation-toggle:hover {
+  background: #eae9e2;
+}
+.floating-navigation :focus-visible {
+  outline-offset: 3px;
+}
+@keyframes floating-navigation-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .floating-navigation {
+    left: max(16px, env(safe-area-inset-left));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-navigation { transition: none; transform: none; }
+  .floating-navigation-panel { animation: none; }
+}

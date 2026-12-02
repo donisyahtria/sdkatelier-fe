@@ -1,9 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { defaultContent } from "./data/content";
-import { getContent, isSafeUrl } from "./lib/content";
+import { isSafeUrl } from "./lib/content";
 import { RevealLine, MotionImage } from "./components/Motion";
 import { usePageMotion } from "./hooks/usePageMotion";
 import ProjectDialog from "./components/ProjectDialog";
+import ProjectArchive from "./components/ProjectArchive";
+import ServerContent from "./components/ServerContent";
+import { featuredProjects, publicProjects } from "./lib/portfolio";
+import { navigationItems } from "./data/navigation";
+import FloatingNavigation from "./components/FloatingNavigation";
+
+const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
+const PreviewSite = lazy(() => import("./admin/PreviewSite"));
 
 function Arrow({ diagonal = false, ...props }) {
   return (
@@ -46,7 +54,8 @@ function useReducedMotion() {
   return reduced;
 }
 
-function Header({ studio }) {
+function Header({ studio, preview = false }) {
+  const home = preview ? "/preview" : "/";
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const onEscape = (event) => {
@@ -58,11 +67,11 @@ function Header({ studio }) {
   return (
     <header className="topbar" data-reveal="fade">
       <a
-        href="#home"
+        href={home}
         className="monogram"
         aria-label={`${studio.name} — beranda`}
       >
-        d<span>.</span>
+        s<span>.</span>
       </a>
       <span className="topbar-note">SPACES WITH SOUL.</span>
       <button
@@ -78,14 +87,12 @@ function Header({ studio }) {
         aria-label="Navigasi utama"
         className={open ? "is-open" : ""}
       >
-        {[
-          ["home", "MAIN"],
-          ["about", "ABOUT"],
-          ["projects", "PROJECTS"],
-          ["services", "SERVICES"],
-          ["contact", "CONTACT"],
-        ].map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+        {navigationItems.map(([id, label]) => (
+          <a
+            key={id}
+            href={`${home}#${id}`}
+            onClick={() => setOpen(false)}
+          >
             {label}
             <span className="nav-dot" />
           </a>
@@ -111,7 +118,7 @@ function Hero({ hero, studio, reducedMotion }) {
   const showVideo = hero.media.type === "video" && !failed;
   const frozenGif = hero.media.type === "gif" && paused;
   return (
-    <section className="hero" aria-label="Djiwaruang Studio">
+    <section className="hero" aria-label="SDK Atelier">
       <h1 className="wordmark" aria-label={studio.name} key={studio.name}>
         {words.map((word, index) => (
           <RevealLine
@@ -192,7 +199,7 @@ function Hero({ hero, studio, reducedMotion }) {
 function About({ about }) {
   const [expanded, setExpanded] = useState(false);
   return (
-    <section id="about" className="about section-space">
+    <section className="about section-space" aria-label="Tentang studio">
       <div className="about-title">
         <SectionLabel>THE STUDIO</SectionLabel>
         <h2>
@@ -208,7 +215,7 @@ function About({ about }) {
           EVERYDAY BEAUTY.
         </span>
       </div>
-      <div className="about-body">
+      <div id="about" className="about-body">
         <span className="about-side-note">A LITTLE ABOUT US</span>
         <figure className="about-photo">
           <MotionImage src={about.images[0].src} alt={about.images[0].alt} />
@@ -239,14 +246,13 @@ function About({ about }) {
   );
 }
 
-function Projects({ projects, email }) {
+function Projects({ projects, email, preview = false }) {
   const [filter, setFilter] = useState("All");
-  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState(null);
   const filtered = projects.filter(
     (project) => filter === "All" || project.category === filter,
   );
-  const visible = showAll ? filtered : filtered.slice(0, 4);
+  const visible = filtered;
   return (
     <section id="projects" className="projects section-space">
       <div className="section-heading">
@@ -269,7 +275,6 @@ function Projects({ projects, email }) {
               key={item}
               onClick={() => {
                 setFilter(item);
-                setShowAll(false);
               }}
               className={filter === item ? "active" : ""}
               aria-pressed={filter === item}
@@ -332,14 +337,12 @@ function Projects({ projects, email }) {
           </article>
         ))}
       </div>
-      {filtered.length > 4 && (
-        <div className="projects-more">
-          <button className="pill-button" onClick={() => setShowAll(!showAll)}>
-            {showAll ? "FEWER PROJECTS" : "MORE PROJECTS"}
-            <span>{showAll ? "−" : "+"}</span>
-          </button>
-        </div>
+      {!visible.length && (
+        <p className="project-empty">
+          Belum ada proyek pilihan untuk kategori ini.
+        </p>
       )}
+      <ProjectArchiveLink preview={preview} />
       {selected && (
         <ProjectDialog
           key={selected.id}
@@ -449,19 +452,24 @@ function Journal({ studio, journal }) {
   );
 }
 
-function OtherPages() {
+function ProjectArchiveLink({ preview = false }) {
   return (
-    <section className="other-pages section-space" aria-label="Jelajahi proyek">
-      <SectionLabel>OTHER PAGES</SectionLabel>
-      <a href="#projects" className="other-pages-link">
+    <div className="project-archive-cta">
+      <SectionLabel>VIEW ALL PROJECTS</SectionLabel>
+      <a
+        href={preview ? "/preview?view=projects" : "/projects"}
+        className="project-archive-link"
+        aria-label="Lihat semua proyek"
+      >
         <RevealLine>PROJECTS</RevealLine>
         <Arrow diagonal />
       </a>
-    </section>
+    </div>
   );
 }
 
-function Footer({ studio }) {
+function Footer({ studio, preview = false }) {
+  const home = preview ? "/preview" : "/";
   return (
     <footer id="contact" className="footer section-space">
       <div className="contact-heading">
@@ -485,18 +493,20 @@ function Footer({ studio }) {
         </div>
         <div>
           <span className="footer-label">EXPLORE</span>
-          <a href="#about">About the studio</a>
-          <a href="#projects">Selected projects</a>
-          <a href="#services">Our services</a>
+          <a href={`${home}#about`}>About the studio</a>
+          <a href={preview ? "/preview?view=projects" : "/projects"}>
+            All projects
+          </a>
+          <a href={`${home}#services`}>Our services</a>
         </div>
         <a href="#home" className="back-top">
           BACK TO TOP ↑
         </a>
       </div>
-      <a className="footer-wordmark" href={`mailto:${studio.email}`}>
+      <div className="footer-wordmark">
         <RevealLine>{studio.name}</RevealLine>
         <Arrow diagonal />
-      </a>
+      </div>
       <div className="footer-bottom">
         <span>
           © {new Date().getFullYear()} {studio.name.toUpperCase()}
@@ -508,47 +518,103 @@ function Footer({ studio }) {
   );
 }
 
-export default function App() {
+function PublicSite({ content, archive = false, preview = false }) {
   const rootRef = useRef(null);
-  const [content, setContent] = useState(defaultContent);
   const reducedMotion = useReducedMotion();
   usePageMotion(rootRef, reducedMotion);
   useEffect(() => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    getContent(controller.signal)
-      .then(setContent)
-      .catch((error) => {
-        if (error.name !== "AbortError")
-          console.warn("CMS unavailable; displaying local content.", error);
-      })
-      .finally(() => clearTimeout(timeout));
+    // CMS content mounts after the browser's initial attempt to scroll to a hash.
+    const hash = window.location.hash;
+    if (!hash) return;
+    let cancelled = false;
+    let frame;
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        if (window.location.hash !== hash) return;
+        document.getElementById(hash.slice(1))?.scrollIntoView({
+          behavior: "instant",
+          block: "start",
+        });
+      });
+    });
     return () => {
-      clearTimeout(timeout);
-      controller.abort();
+      cancelled = true;
+      cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [archive, preview]);
   return (
     <>
       <a className="skip-link" href="#main-content">
         Lewati ke konten
       </a>
       <div className="site-shell" id="home" ref={rootRef}>
-        <Header studio={content.studio} />
+        <Header studio={content.studio} preview={preview} />
         <main id="main-content">
-          <Hero
-            hero={content.hero}
-            studio={content.studio}
-            reducedMotion={reducedMotion}
-          />
-          <About about={content.about} />
-          <Projects projects={content.projects} email={content.studio.email} />
-          <Services services={content.services} email={content.studio.email} />
-          <Journal studio={content.studio} journal={content.journal} />
-          <OtherPages />
+          {archive ? (
+            <ProjectArchive
+              projects={publicProjects(content, preview)}
+              email={content.studio.email}
+              preview={preview}
+            />
+          ) : (
+            <>
+              <Hero
+                hero={content.hero}
+                studio={content.studio}
+                reducedMotion={reducedMotion}
+              />
+              <About about={content.about} />
+              <Projects
+                projects={featuredProjects(content)}
+                email={content.studio.email}
+                preview={preview}
+              />
+              <Services
+                services={content.services}
+                email={content.studio.email}
+              />
+              <Journal studio={content.studio} journal={content.journal} />
+            </>
+          )}
         </main>
-        <Footer studio={content.studio} />
+        <Footer studio={content.studio} preview={preview} />
+        <FloatingNavigation rootRef={rootRef} preview={preview} />
       </div>
     </>
   );
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  const isAdmin = path === "/admin" || path.startsWith("/admin/");
+  const preview = path === "/preview";
+  const archive =
+    path === "/projects" ||
+    (preview &&
+      new URLSearchParams(window.location.search).get("view") === "projects");
+  useEffect(() => {
+    document.title = `${path.startsWith("/admin") ? "Admin" : preview ? "Preview draft" : archive ? "Projects" : "Spaces with soul"} — SDK Atelier`;
+  }, [path, preview, archive]);
+  if (isAdmin)
+    return (
+      <Suspense
+        fallback={<div className="site-loading">Membuka dashboard…</div>}
+      >
+        <AdminDashboard />
+      </Suspense>
+    );
+  if (!["/", "/projects", "/preview"].includes(path))
+    return (
+      <div className="archive-empty">
+        <h1>Halaman tidak ditemukan.</h1>
+        <a className="pill-button" href="/">
+          Kembali ke homepage
+        </a>
+      </div>
+    );
+  if (preview) return <Suspense fallback={<div className="site-loading">Memeriksa preview…</div>}>
+    <PreviewSite Site={PublicSite} archive={archive} />
+  </Suspense>;
+  return <ServerContent Site={PublicSite} archive={archive} />;
 }

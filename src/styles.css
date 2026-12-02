@@ -590,11 +590,6 @@ svg {
 .project-reversed:has(.project-image:last-child:nth-child(2)) .project-image {
   grid-column: 2;
 }
-.projects-more {
-  display: flex;
-  justify-content: center;
-  margin-top: 25px;
-}
 .services .editorial-title > span:nth-child(2) {
   margin-left: -22%;
 }
@@ -1254,9 +1249,6 @@ svg {
   .image-arrow svg {
     width: 14px;
   }
-  .projects-more {
-    margin-top: 20px;
-  }
   .services .editorial-title {
     margin-left: 10%;
   }
@@ -1421,3 +1413,16 @@ svg {
     transform: none;
   }
 }
+/* Server loading, unpublished content and retry states. */
+.content-status {
+  min-height: 100svh;
+  padding: 12vh 8vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+.content-status > span { font-size: 12px; letter-spacing: .15em; }
+.content-status h1 { font-size: clamp(36px, 6vw, 80px); max-width: 850px; line-height: 1.05; }
+.content-status p { max-width: 520px; line-height: 1.6; }

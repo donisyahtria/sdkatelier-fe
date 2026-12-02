@@ -1,8 +1,8 @@
 // Demo content. Replace images and copy here, or connect the public CMS endpoint.
 export const defaultContent = {
   studio: {
-    name: "djiwaruang studio",
-    email: "hello@djiwaruang.studio",
+    name: "SDK Atelier",
+    email: "hello@sdkatelier.id",
     location: "Indonesia",
     instagramUrl: "",
   },
@@ -20,7 +20,7 @@ export const defaultContent = {
   about: {
     heading: ["FOR THE WAY", "YOU LIVE, WORK", "& FEEL."],
     text: "Setiap ruang punya cerita. Kami menerjemahkan cerita Anda menjadi ruang yang terasa personal — melalui bentuk yang jujur, material yang alami, dan detail yang bermakna.",
-    more: "Djiwaruang adalah studio desain interior yang mempertemukan estetika dan keseharian. Dari hunian yang menenangkan hingga ruang komersial yang berkarakter, kami merancang dengan mendengarkan, memahami, lalu memberi ruang bagi kehidupan untuk tumbuh.",
+    more: "SDK Atelier adalah studio desain interior yang mempertemukan estetika dan keseharian. Dari hunian yang menenangkan hingga ruang komersial yang berkarakter, kami merancang dengan mendengarkan, memahami, lalu memberi ruang bagi kehidupan untuk tumbuh.",
     images: [
       {
         src: "/images/detail.jpg",
@@ -32,9 +32,13 @@ export const defaultContent = {
       },
     ],
   },
+  portfolio: { featuredLimit: 4 },
   projects: [
     {
       id: "rumah-sela",
+      status: "published",
+      featured: true,
+      order: 1,
       name: "RUMAH SELA",
       category: "Residential",
       location: "Jakarta",
@@ -53,6 +57,9 @@ export const defaultContent = {
     },
     {
       id: "temu-space",
+      status: "published",
+      featured: true,
+      order: 2,
       name: "TEMU SPACE",
       category: "Commercial",
       location: "Bandung",
@@ -63,6 +70,9 @@ export const defaultContent = {
     },
     {
       id: "teduh-residence",
+      status: "published",
+      featured: true,
+      order: 3,
       name: "TEDUH RESIDENCE",
       category: "Residential",
       location: "Tangerang",
@@ -73,6 +83,9 @@ export const defaultContent = {
     },
     {
       id: "ruang-tumbuh",
+      status: "published",
+      featured: true,
+      order: 4,
       name: "RUANG TUMBUH",
       category: "Commercial",
       location: "Jakarta",
@@ -83,6 +96,9 @@ export const defaultContent = {
     },
     {
       id: "senja-house",
+      status: "published",
+      featured: false,
+      order: 5,
       name: "SENJA HOUSE",
       category: "Residential",
       location: "Bali",
@@ -93,6 +109,9 @@ export const defaultContent = {
     },
     {
       id: "antara",
+      status: "published",
+      featured: false,
+      order: 6,
       name: "ANTARA",
       category: "Commercial",
       location: "Yogyakarta",
