@@ -66,6 +66,8 @@ ADMIN_PASSWORD=PASSWORD_ADMIN_MINIMAL_12_KARAKTER
 
 Untuk akun Free/Trial: layanan dapat berhenti ketika kredit habis; Free juga tidur saat tidak aktif. Limited Trial dapat membatasi koneksi keluar ke Neon sampai akun diverifikasi. Kuota volume/kredit terlihat di dashboard. Panduan ini tidak mengaktifkan langganan atau pembelian.
 
+Jika muncul `P1001` ke `localhost:5432`, periksa **Variables pada service backend Railway**, bukan `.env` komputer atau Environment Variables Vercel. Isi `DATABASE_URL` dengan URL Neon pooled dan `DIRECT_URL` dengan URL Neon direct, lalu terapkan perubahan dan redeploy. `DIRECT_URL` diprioritaskan oleh Prisma untuk migrasi; mengganti DATABASE_URL saja tidak cukup jika DIRECT_URL masih menunjuk localhost. Konfigurasi deployment terbaru menghentikan startup lebih awal dengan pesan yang menyebut variable yang perlu diperbaiki.
+
 ## 4. Hubungkan frontend Vercel
 
 Jalankan di folder `fe` memakai domain API asli dari langkah sebelumnya:
