@@ -55,6 +55,7 @@ export function MediaField({
   upload,
   mediaUrl,
   video = false,
+  required = false,
   disabled = false,
 }) {
   const [error, setError] = useState("");
@@ -89,8 +90,22 @@ export function MediaField({
             }
           }}
         >
-          {video ? "Upload video" : "Ganti foto"}
+          {video ? "Upload video" : value ? "Ganti foto" : "Upload foto"}
         </UploadButton>
+        {value && (
+          <button
+            type="button"
+            className="admin-button danger"
+            disabled={disabled}
+            aria-label={`Hapus ${label}`}
+            onClick={() => {
+              setError("");
+              onChange("");
+            }}
+          >
+            {video ? "Hapus media" : "Hapus foto"}
+          </button>
+        )}
         <small>
           {video
             ? "MP4 / WebM · maks. 40 MB"
@@ -108,6 +123,11 @@ export function MediaField({
           onChange={(event) => onChange(event.target.value)}
         />
       </Field>
+      {required && !value && (
+        <p className="admin-help">
+          Media ini wajib diisi kembali sebelum diterbitkan.
+        </p>
+      )}
       {error && (
         <p className="admin-error" role="alert">
           {error}

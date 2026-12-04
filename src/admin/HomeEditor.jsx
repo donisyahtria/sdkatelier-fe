@@ -23,11 +23,12 @@ export default function HomeEditor({
       )}
     </Field>
   );
-  const image = (path, value, label, video = false) => (
+  const image = (path, value, label, video = false, required = true) => (
     <MediaField
       label={label}
       value={value}
       video={video}
+      required={required}
       onChange={(value) => change(path, value)}
       upload={upload}
       mediaUrl={mediaUrl}
@@ -104,6 +105,8 @@ export default function HomeEditor({
             ["hero", "media", "poster"],
             content.hero.media.poster || "",
             "Poster / gambar diam",
+            false,
+            content.hero.media.type !== "image",
           )}
           {content.hero.title.map((line, index) => (
             <div key={index}>
