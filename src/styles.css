@@ -244,7 +244,7 @@ svg {
   animation: hero-drift 24s ease-in-out infinite alternate;
   transform: scale(1.025);
 }
-.motion-paused .drifting-image {
+.hero-frame[data-motion-paused="true"] .drifting-image {
   animation-play-state: paused;
 }
 .hero-shade {

@@ -139,7 +139,8 @@ function Hero({ hero, studio, reducedMotion }) {
         <RevealLine delay={600}>{hero.eyebrow}</RevealLine>
       </div>
       <div
-        className={`hero-frame ${paused ? "motion-paused" : ""}`}
+        className="hero-frame"
+        data-motion-paused={paused}
         data-reveal="hero"
         style={{ "--reveal-delay": "400ms" }}
       >
